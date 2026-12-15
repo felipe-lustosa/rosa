@@ -31,6 +31,25 @@ class TestROSATools(unittest.TestCase):
     def setUp(self):
         self.ros_version = int(os.getenv("ROS_VERSION", 1))
 
+    def test_remove_tools_removes_only_named_tools(self):
+        tools = ROSATools(ros_version=self.ros_version)
+        tools.add_tools([sample_tool])
+        names = {t.name for t in tools.get_tools()}
+        self.assertIn("sample_tool", names)
+
+        tools.remove_tools(["sample_tool"])
+
+        self.assertEqual({t.name for t in tools.get_tools()}, names - {"sample_tool"})
+
+    def test_remove_tools_rejects_unknown_name(self):
+        tools = ROSATools(ros_version=self.ros_version)
+        before = list(tools.get_tools())
+
+        with self.assertRaises(ValueError):
+            tools.remove_tools(["no_such_tool"])
+
+        self.assertEqual(tools.get_tools(), before)
+
     def test_initializes_with_ros_version_1(self):
         if self.ros_version == 1:
             tools = ROSATools(ros_version=1)

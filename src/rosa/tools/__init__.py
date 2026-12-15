@@ -127,3 +127,17 @@ class ROSATools:
         """
         for tool in tools:
             self.__add_tool(tool)
+
+    def remove_tools(self, names: List[str]):
+        """
+        Remove tools by name, so the agent cannot call them at all. Unlike the blacklist, which only
+        filters what listing tools report, this takes effect on the tool itself.
+
+        :param names: The names of the tools to remove.
+        :raises ValueError: If a name matches no tool. A mistyped name must not silently leave a
+            tool enabled.
+        """
+        unknown = set(names) - {tool.name for tool in self.__tools}
+        if unknown:
+            raise ValueError(f"Cannot remove unknown tools: {sorted(unknown)}")
+        self.__tools = [tool for tool in self.__tools if tool.name not in names]

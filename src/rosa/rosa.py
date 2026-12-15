@@ -59,7 +59,10 @@ class ROSA:
         tool_packages (Optional[list]): A list of Python packages containing LangChain tool functions to use.
         prompts (Optional[RobotSystemPrompts]): Custom prompts to use with the agent.
         verbose (bool): Whether to print verbose output. Defaults to False.
-        blacklist (Optional[list]): A list of ROS tools to exclude from the agent.
+        blacklist (Optional[list]): A list of patterns that listing tools filter out of their results.
+            This does not stop the agent from using those entities; see tool_denylist for that.
+        tool_denylist (Optional[list]): Names of tools to remove from the agent entirely, built-in or
+            custom. Raises ValueError if a name matches no tool.
         accumulate_chat_history (bool): Whether to accumulate chat history. Defaults to True.
         show_token_usage (bool): Whether to show token usage. Does not work when streaming is enabled. Defaults to False.
         streaming (bool): Whether to stream the output of the agent. Defaults to True.
@@ -96,6 +99,7 @@ class ROSA:
         streaming: bool = True,
         max_iterations: int = 100,
         return_intermediate_steps: bool = False,
+        tool_denylist: Optional[list] = None,
     ):
         self.__chat_history = []
         self.__ros_version = ros_version
@@ -108,7 +112,11 @@ class ROSA:
         self.__max_iterations = max_iterations
         self.__return_intermediate_steps = return_intermediate_steps
         self.__tools = self._get_tools(
-            ros_version, packages=tool_packages, tools=tools, blacklist=self.__blacklist
+            ros_version,
+            packages=tool_packages,
+            tools=tools,
+            blacklist=self.__blacklist,
+            denylist=tool_denylist,
         )
         self.__prompts = self._get_prompts(prompts)
         self.__agent = self._get_agent()
@@ -284,13 +292,16 @@ class ROSA:
         packages: Optional[list],
         tools: Optional[list],
         blacklist: Optional[list],
+        denylist: Optional[list] = None,
     ) -> ROSATools:
-        """Create a ROSA tools object with the specified ROS version, tools, packages, and blacklist."""
+        """Create a ROSA tools object with the specified ROS version, tools, packages, blacklist, and denylist."""
         rosa_tools = ROSATools(ros_version, blacklist=blacklist)
         if tools:
             rosa_tools.add_tools(tools)
         if packages:
             rosa_tools.add_packages(packages, blacklist=blacklist)
+        if denylist:
+            rosa_tools.remove_tools(denylist)
         return rosa_tools
 
     def _get_prompts(

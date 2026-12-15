@@ -22,8 +22,13 @@ from typing import List, Optional, Tuple, Union
 from langchain.agents import tool
 from rclpy.logging import get_logging_directory
 
+# `ros2 topic echo` on a silent topic and `ros2 service call` on a missing service wait forever.
+ROS_COMMAND_TIMEOUT_SECONDS = 30.0
 
-def execute_ros_command(command: Union[str, List[str]]) -> Tuple[bool, str]:
+
+def execute_ros_command(
+    command: Union[str, List[str]], timeout: float = ROS_COMMAND_TIMEOUT_SECONDS
+) -> Tuple[bool, str]:
     """
     Execute a ROS2 command.
 
@@ -32,6 +37,7 @@ def execute_ros_command(command: Union[str, List[str]]) -> Tuple[bool, str]:
 
     :param command: The ROS2 command to execute, as a string or a list of arguments. Use a list when an
         argument comes from untrusted input (e.g. the LLM) so it cannot be split into extra arguments.
+    :param timeout: Seconds to wait before killing the command and reporting failure.
     :return: A tuple containing a boolean indicating success and the output of the command.
     """
 
@@ -47,7 +53,7 @@ def execute_ros_command(command: Union[str, List[str]]) -> Tuple[bool, str]:
         raise ValueError(f"'ros2 {cmd[1]}' is not a valid ros2 subcommand.")
 
     try:
-        output = subprocess.check_output(cmd).decode()
+        output = subprocess.check_output(cmd, timeout=timeout).decode()
         return True, output
     except Exception as e:
         return False, str(e)

@@ -19,6 +19,7 @@ from unittest.mock import patch
 
 try:
     from src.rosa.tools.ros2 import (
+        ROS_COMMAND_TIMEOUT_SECONDS,
         execute_ros_command,
         ros2_node_list,
         ros2_topic_list,
@@ -57,6 +58,14 @@ class TestROS2Tools(unittest.TestCase):
         self.assertIn(
             "Command 'ros2 node list' returned non-zero exit status 1.", output
         )
+
+    @patch("src.rosa.tools.ros2.subprocess.check_output")
+    def test_execute_command_reports_timeout(self, mock_check_output):
+        mock_check_output.side_effect = subprocess.TimeoutExpired("ros2 topic echo", 2.5)
+        success, output = execute_ros_command("ros2 topic echo /silent", timeout=2.5)
+        self.assertFalse(success)
+        self.assertIn("timed out", output)
+        self.assertEqual(mock_check_output.call_args.kwargs["timeout"], 2.5)
 
     def test_execute_command_with_invalid_prefix(self):
         with self.assertRaises(ValueError):
@@ -287,7 +296,9 @@ class TestROS2Tools(unittest.TestCase):
     def test_execute_does_not_use_shell(self, mock_check_output):
         mock_check_output.return_value = b""
         execute_ros_command("ros2 node list")
-        mock_check_output.assert_called_once_with(["ros2", "node", "list"])
+        mock_check_output.assert_called_once_with(
+            ["ros2", "node", "list"], timeout=ROS_COMMAND_TIMEOUT_SECONDS
+        )
 
     @patch("src.rosa.tools.ros2.subprocess.check_output")
     def test_topic_echo_passes_malicious_topic_as_single_argument(
@@ -319,7 +330,8 @@ class TestROS2Tools(unittest.TestCase):
                 "/add_two_ints",
                 "example_interfaces/srv/AddTwoInts",
                 request,
-            ]
+            ],
+            timeout=ROS_COMMAND_TIMEOUT_SECONDS,
         )
 
 

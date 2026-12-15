@@ -76,36 +76,36 @@ class TestCalculationTools(unittest.TestCase):
 
     def test_add_returns_sum_of_xy_pairs(self):
         self.assertEqual(
-            add.invoke({"xy_pairs": [(1, 2), (3, 4)]}), [{"1+2": 3}, {"3+4": 7}]
+            add.invoke({"xy_pairs": [(1, 2), (3, 4)]}), [{"1.0+2.0": 3}, {"3.0+4.0": 7}]
         )
 
     def test_subtract_returns_difference_of_xy_pairs(self):
         self.assertEqual(
-            subtract.invoke({"xy_pairs": [(1, 2), (3, 4)]}), [{"1-2": -1}, {"3-4": -1}]
+            subtract.invoke({"xy_pairs": [(1, 2), (3, 4)]}), [{"1.0-2.0": -1}, {"3.0-4.0": -1}]
         )
 
     def test_multiply_returns_product_of_xy_pairs(self):
         self.assertEqual(
-            multiply.invoke({"xy_pairs": [(1, 2), (3, 4)]}), [{"1*2": 2}, {"3*4": 12}]
+            multiply.invoke({"xy_pairs": [(1, 2), (3, 4)]}), [{"1.0*2.0": 2}, {"3.0*4.0": 12}]
         )
 
     def test_divide_returns_quotient_of_xy_pairs(self):
         self.assertEqual(
-            divide.invoke({"xy_pairs": [(1, 2), (3, 4)]}), [{"1/2": 0.5}, {"3/4": 0.75}]
+            divide.invoke({"xy_pairs": [(1, 2), (3, 4)]}), [{"1.0/2.0": 0.5}, {"3.0/4.0": 0.75}]
         )
-        self.assertEqual(divide.invoke({"xy_pairs": [(1, 0)]}), [{"1/0": "undefined"}])
+        self.assertEqual(divide.invoke({"xy_pairs": [(1, 0)]}), [{"1.0/0.0": "undefined"}])
 
     def test_exponentiate_returns_exponentiation_of_xy_pairs(self):
         self.assertEqual(
             exponentiate.invoke({"xy_pairs": [(2, 3), (3, 2)]}),
-            [{"2^3": 8}, {"3^2": 9}],
+            [{"2.0^3.0": 8}, {"3.0^2.0": 9}],
         )
 
     def test_modulo_returns_modulo_of_xy_pairs(self):
         self.assertEqual(
-            modulo.invoke({"xy_pairs": [(5, 3), (10, 2)]}), [{"5%3": 2}, {"10%2": 0}]
+            modulo.invoke({"xy_pairs": [(5, 3), (10, 2)]}), [{"5.0%3.0": 2}, {"10.0%2.0": 0}]
         )
-        self.assertEqual(modulo.invoke({"xy_pairs": [(1, 0)]}), [{"1%0": "undefined"}])
+        self.assertEqual(modulo.invoke({"xy_pairs": [(1, 0)]}), [{"1.0%0.0": "undefined"}])
 
     def test_sine_returns_sine_of_x_values(self):
         self.assertAlmostEqual(
@@ -167,7 +167,7 @@ class TestCalculationTools(unittest.TestCase):
         )
 
     def test_count_list_returns_number_of_items_in_list(self):
-        self.assertEqual(count_list.invoke({"items": [1, 2, 3]}), 3)
+        self.assertEqual(count_list.invoke({"items": ["1", "2", "3"]}), 3)
         self.assertEqual(count_list.invoke({"items": []}), 0)
 
     def test_count_words_returns_number_of_words_in_string(self):

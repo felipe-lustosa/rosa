@@ -62,7 +62,7 @@ def variance(numbers: List[float]) -> float:
 
 
 @tool
-def add(xy_pairs: List[tuple]) -> List[dict]:
+def add(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs addition on the input values x and y.
 
     :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
@@ -77,7 +77,7 @@ def add(xy_pairs: List[tuple]) -> List[dict]:
 
 
 @tool
-def subtract(xy_pairs: List[tuple]) -> List[dict]:
+def subtract(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs subtraction on the input values x and y.
 
     :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
@@ -92,7 +92,7 @@ def subtract(xy_pairs: List[tuple]) -> List[dict]:
 
 
 @tool
-def multiply(xy_pairs: List[tuple]) -> List[dict]:
+def multiply(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs multiplication on the input values x and y.
 
     :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
@@ -107,7 +107,7 @@ def multiply(xy_pairs: List[tuple]) -> List[dict]:
 
 
 @tool
-def divide(xy_pairs: List[tuple]) -> List[dict]:
+def divide(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs division on the input values x and y.
 
     :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
@@ -122,7 +122,7 @@ def divide(xy_pairs: List[tuple]) -> List[dict]:
 
 
 @tool
-def exponentiate(xy_pairs: List[tuple]) -> List[dict]:
+def exponentiate(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs exponentiation on the input values x and y.
 
     :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
@@ -137,7 +137,7 @@ def exponentiate(xy_pairs: List[tuple]) -> List[dict]:
 
 
 @tool
-def modulo(xy_pairs: List[tuple]) -> List[dict]:
+def modulo(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs modulo on the input values x and y.
 
     :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
@@ -303,8 +303,8 @@ def tanh(x_values: List[float]) -> List[dict]:
 
 
 @tool
-def count_list(items: List) -> int:
-    """Returns the number of items in a list."""
+def count_list(items: List[str]) -> int:
+    """Returns the number of items in a list. Pass each item as a string."""
     return len(items)
 
 
@@ -364,7 +364,7 @@ def sqrt(x_values: List[float]) -> List[dict]:
 
 
 @tool
-def atan2(pairs: List[tuple]) -> List[dict]:
+def atan2(pairs: List[List[float]]) -> List[dict]:
     """
     Calculate the angle (in radians) from the positive x-axis to the point (x, y).
     This is the MOST IMPORTANT tool for calculating angles between two points.
@@ -384,7 +384,7 @@ def atan2(pairs: List[tuple]) -> List[dict]:
 
 
 @tool
-def distance_between_points(point_pairs: List[tuple]) -> List[dict]:
+def distance_between_points(point_pairs: List[List[List[float]]]) -> List[dict]:
     """
     Calculate the straight-line distance between two points using the Pythagorean theorem.
     Formula: sqrt((x2-x1)^2 + (y2-y1)^2)
@@ -405,7 +405,7 @@ def distance_between_points(point_pairs: List[tuple]) -> List[dict]:
 
 
 @tool
-def calculate_line_angle_and_distance(point_pairs: List[tuple]) -> List[dict]:
+def calculate_line_angle_and_distance(point_pairs: List[List[List[float]]]) -> List[dict]:
     """
     Calculate BOTH the angle (in radians) and distance needed to draw a line from point A to point B.
     This is a high-level helper that combines atan2 and distance calculations.
