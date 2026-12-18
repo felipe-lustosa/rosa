@@ -65,7 +65,7 @@ def variance(numbers: List[float]) -> float:
 def add(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs addition on the input values x and y.
 
-    :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
+    :arg xy_pairs: A list of [x, y] pairs, each a list of exactly two numbers (e.g. [[x1, y1], [x2, y2]]). Do not wrap single numbers in lists.
     """
     results = []
     for x, y in xy_pairs:
@@ -80,7 +80,7 @@ def add(xy_pairs: List[List[float]]) -> List[dict]:
 def subtract(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs subtraction on the input values x and y.
 
-    :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
+    :arg xy_pairs: A list of [x, y] pairs, each a list of exactly two numbers (e.g. [[x1, y1], [x2, y2]]). Do not wrap single numbers in lists.
     """
     results = []
     for x, y in xy_pairs:
@@ -95,7 +95,7 @@ def subtract(xy_pairs: List[List[float]]) -> List[dict]:
 def multiply(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs multiplication on the input values x and y.
 
-    :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
+    :arg xy_pairs: A list of [x, y] pairs, each a list of exactly two numbers (e.g. [[x1, y1], [x2, y2]]). Do not wrap single numbers in lists.
     """
     results = []
     for x, y in xy_pairs:
@@ -110,7 +110,7 @@ def multiply(xy_pairs: List[List[float]]) -> List[dict]:
 def divide(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs division on the input values x and y.
 
-    :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
+    :arg xy_pairs: A list of [x, y] pairs, each a list of exactly two numbers (e.g. [[x1, y1], [x2, y2]]). Do not wrap single numbers in lists.
     """
     results = []
     for x, y in xy_pairs:
@@ -125,7 +125,7 @@ def divide(xy_pairs: List[List[float]]) -> List[dict]:
 def exponentiate(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs exponentiation on the input values x and y.
 
-    :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
+    :arg xy_pairs: A list of [x, y] pairs, each a list of exactly two numbers (e.g. [[x1, y1], [x2, y2]]). Do not wrap single numbers in lists.
     """
     results = []
     for x, y in xy_pairs:
@@ -140,7 +140,7 @@ def exponentiate(xy_pairs: List[List[float]]) -> List[dict]:
 def modulo(xy_pairs: List[List[float]]) -> List[dict]:
     """Performs modulo on the input values x and y.
 
-    :arg xy_pairs: A list of tuples containing the input values x and y (e.g. [(x1, y1), (x2, y2), ...])
+    :arg xy_pairs: A list of [x, y] pairs, each a list of exactly two numbers (e.g. [[x1, y1], [x2, y2]]). Do not wrap single numbers in lists.
     """
     results = []
     for x, y in xy_pairs:

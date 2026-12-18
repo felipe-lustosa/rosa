@@ -62,6 +62,13 @@ def inject_blacklist(default_blacklist: List[str]):
     return decorator
 
 
+def _validation_error_message(error) -> str:
+    return (
+        f"Invalid arguments, the tool was not run: {error}\n"
+        "Check the tool's argument schema and call it again with corrected arguments."
+    )
+
+
 class ROSATools:
     def __init__(
         self, ros_version: Literal[1, 2], blacklist: Optional[List[str]] = None
@@ -96,6 +103,10 @@ class ROSATools:
             if self.__blacklist and "blacklist" in tool.func.__code__.co_varnames:
                 # Inject the blacklist into the tool function
                 tool.func = inject_blacklist(self.__blacklist)(tool.func)
+            if not getattr(tool, "handle_validation_error", None):
+                # Without this, malformed arguments from the LLM raise out of the executor and abort
+                # the whole run. Returning the error as the tool result lets the LLM fix the call.
+                tool.handle_validation_error = _validation_error_message
             self.__tools.append(tool)
 
     def __iterative_add(self, package, blacklist: Optional[List[str]] = None):
